@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Stock Research Agent</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Stock Research Agent</h1>
+      <button id="settingsBtn" title="API Key Settings">&#9881;</button>
+    </header>
+
+    <div id="settingsPanel" class="hidden">
+      <label>Backend:</label>
+      <div class="backend-choice">
+        <label><input type="radio" name="backend" value="gemini"> Gemini API</label>
+        <label><input type="radio" name="backend" value="ollama"> Ollama (local)</label>
+      </div>
+
+      <div id="geminiFields">
+        <label for="apiKey">Gemini API Key:</label>
+        <input type="password" id="apiKey" placeholder="Paste your Gemini API key">
+        <p class="hint">Free key at <span class="link">aistudio.google.com/apikey</span></p>
+      </div>
+
+      <div id="ollamaFields" class="hidden">
+        <label for="ollamaUrl">Ollama URL:</label>
+        <input type="text" id="ollamaUrl" placeholder="http://localhost:11434" value="http://localhost:11434">
+        <label for="ollamaModel">Model:</label>
+        <input type="text" id="ollamaModel" placeholder="llama3.1  (or qwen2.5, mistral-nemo, gemma3)">
+        <p class="hint">Start Ollama with <code>OLLAMA_ORIGINS="chrome-extension://*" ollama serve</code>. Tool-calling is best on llama3.1 / qwen2.5 / mistral-nemo; gemma has weak tool support.</p>
+      </div>
+
+      <button id="saveKey">Save Settings</button>
+    </div>
+
+    <div class="input-section">
+      <textarea id="query" placeholder="Try: 'Find news about RELIANCE in the last 14 days and correlate with price changes' or 'Research Nifty 50: major news and which days had the biggest moves in the last month'"></textarea>
+      <div class="examples">
+        <button class="example-btn" data-q="Find news about Nifty 50 in the last 30 days and correlate it with the index's price moves. Use ^NSEI as the ticker.">Nifty 50 30d</button>
+        <button class="example-btn" data-q="Research RELIANCE.NS: find major news in the last 14 days and which days had the biggest price moves">RELIANCE 14d</button>
+        <button class="example-btn" data-q="Analyze TCS.NS: search news in the last 14 days, find significant price moves (>=1.5%), and link them together">TCS 14d</button>
+        <button class="example-btn" data-q="Analyze HDFCBANK.NS: find news in the last 7 days and correlate with the biggest price moves">HDFCBANK 7d</button>
+      </div>
+      <button id="runBtn">Run Agent</button>
+    </div>
+
+    <div id="chainHeader" class="chain-header hidden">
+      <span id="chainTitle">Reasoning chain</span>
+      <button id="copyLogsBtn" title="Copy full log to clipboard">Copy Logs</button>
+    </div>
+    <div id="chain" class="chain"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
